@@ -543,7 +543,8 @@ function createVirtualizer(options: VirtualizerOptions) {
       }
       const win = el.ownerDocument.defaultView
       const endJump = (event: Event) => {
-        if (event.target instanceof Node && el.contains(event.target)) {
+        // The path, not the target, which a shadow root retargets to its host.
+        if (event.composedPath().includes(el)) {
           jump = undefined
         }
       }

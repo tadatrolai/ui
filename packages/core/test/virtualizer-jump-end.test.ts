@@ -173,3 +173,19 @@ test("a jump started from an ancestor's capture key handler isn't dropped by tha
   render()
   expect(edgeOf(1999).end).toBe(384)
 })
+
+test("a key pressed in a list inside a shadow root stops the jump", () => {
+  const host = document.createElement("div")
+  document.body.append(host)
+  const shadow = host.attachShadow({ mode: "open" })
+  const { rows, el, render, offset } = setup()
+  shadow.append(el)
+  rows.scrollToIndex(1000, { align: "end" })
+  el.firstElementChild!.dispatchEvent(
+    new KeyboardEvent("keydown", { key: "a", bubbles: true, composed: true })
+  )
+  render()
+  // Followed, the row would stay at the end as the rows above it in view grow.
+  const row = rows.items().find((item) => item.index === 1000)
+  expect(row && row.start + row.size - offset()).not.toBe(384)
+})
