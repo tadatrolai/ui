@@ -147,7 +147,7 @@ test("virtualizer horizontal: right to left, the days start at the right edge", 
   await days.scrollIntoViewIfNeeded()
   const strip = days.locator("..")
   await strip.evaluate((el) => {
-    el.dir = "rtl"
+    el.setAttribute("dir", "rtl")
     el.dispatchEvent(new Event("scroll"))
   })
   const jan1 = days.getByText("Jan 1", { exact: true })
