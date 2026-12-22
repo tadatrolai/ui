@@ -1,5 +1,20 @@
 # @ui-sdk/core
 
+## 0.1.0-beta.27
+
+### Patch Changes
+
+- 8ac2d71: A press on a drawer's backdrop closes it while its sheet code is still loading, like Escape does.
+- 7e8ffea: Focusing a scrolling area inside a drawer no longer scrolls it.
+- 85bb6e6: The item the pointer highlights in a Listbox, Select, Combobox or Command no longer scrolls the list under the pointer. Arrow keys still scroll to the item they move to.
+- 9a5296d: A menu keeps its highlight when it flips or resizes under a pointer that hasn't moved.
+- ce0a1fe: An open popup moves to a new `anchor` in the next frame, like it does for a new `side`.
+- 9992975: A popup opened by a press leaves focus in a nested popup rendered elsewhere that took it first.
+- dc89f76: A mouse or pen press on a control near the edge of a drawer's scroll area no longer scrolls it out from under the pointer.
+- 7e3fddb: `createSpans` `update` keeps a span within `minSize` and `maxSize`, and reports a change of length as `resize`.
+- c6dc704: Arrow keys in a toolbar skip buttons the page hides, like Tabs and Menu do.
+- 021e998: A tooltip's first open no longer restyles the whole page: its trigger writes the popover reset ahead of time, as Popover, Hover Card and Dialog triggers do.
+
 ## 0.1.0-beta.26
 
 ### Minor Changes
