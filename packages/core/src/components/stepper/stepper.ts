@@ -291,9 +291,8 @@ function stepperApiBody(
   const disabled = (key: string) => !!itemProps(key)?.disabled
 
   // Before triggers bind, like on a server, the steps rendered so far stand
-  // in for the order. Parts render in document order, so a step rendering
-  // before the current one has rendered comes before it. They're kept past
-  // the parts a hydration that yields drops before they commit.
+  // in for the order, as parts render in document order. They outlast the
+  // parts a hydration that yields drops before they commit.
   const rendered: string[] = []
   function order(state: State) {
     if (state.order.length) {
